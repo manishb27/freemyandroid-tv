@@ -19,6 +19,13 @@ it), label "Free My Android". It is not a home screen and must never take Home. 
   Two fixes came from that set: the wide viewport (the page measured 1920 wide) and flexbox gap (Chromium 81 has none:
   use margins). The OnePlus Y Series has 0.1 installed and has not been checked on screen. Screenshots in `docs/screens/`
   were taken in a browser with sample app names and say so.
+- 0.3 (2026-12-31), from the same Mi TV, now on WebView 138: Board's app row is six 16:9 tiles (270 x 152), because
+  a TV app's banner is 320 x 180 and the old 201 x 160 tiles cropped the names off; and the Settings sheet's small
+  print had the class `quiet`, which is also the Quiet look's class, so it took that look's background. Do not give
+  an element a class named after a look (`quiet`, `board`, `list`).
+- To check every screen on a real TV: `adb shell am start -n com.freemyandroid.tv/.MainActivity --es show
+  board-night/timer` (look, optional `-day`/`-night`, optional `/apps`, `/tv`, `/settings` or a small app's id).
+  The same works in a browser as `index.html#board-night/timer`. All 29 screens were shot this way on the Mi TV.
 - Keep the README honest: "being built" until it has been checked on a television.
 
 ## Installing it for someone

@@ -349,8 +349,10 @@
     F(w, 'mini:world', function () { openMini('world'); });
 
     el('div', 'b-row', lookBox, 'Apps').style.top = '672px';
-    APPS.slice(0, SHOWN).forEach(function (a, n) {
-      var app = place(el('div', 'b-app', lookBox), 72 + n * 225, 710, 201);
+    // Six, not eight: a TV app's banner is 16:9 (320 x 180), so the tiles are too, and six of them fill the row.
+    // The rest are under All apps, as in the other looks.
+    APPS.slice(0, 6).forEach(function (a, n) {
+      var app = place(el('div', 'b-app', lookBox), 72 + n * 301, 714, 270);
       if (!art(app, a)) {
         el('div', 'dot', app).style.background = a.dot || 'currentColor';
         var word = el('div', 'word', app, a.name);
@@ -497,7 +499,7 @@
     });
     el('p', 'note', box, 'Left and right change it. Back closes this.');
     var dev = device();
-    el('p', 'note quiet', box, 'Free My Android ' + (dev.version || '') + '. It has no internet access: nothing it shows leaves this TV.');
+    el('p', 'note fine', box, 'Free My Android ' + (dev.version || '') + '. It has no internet access: nothing it shows leaves this TV.');
   }
 
   function openSheet() {
@@ -717,12 +719,14 @@
       if (known(MODES, localStorage.getItem('fma.mode')) >= 0) st.mode = localStorage.getItem('fma.mode');
       if (known(CLOCKS, localStorage.getItem('fma.clock')) >= 0) st.clock = localStorage.getItem('fma.clock');
     } catch (e) {}
-    // #board, #list-night: a link straight to one look.
-    var m = /^#([a-z]+)(?:-(day|night))?$/.exec(location.hash);
+    // #board, #list-night: a link straight to one look. #board-night/timer, #quiet/apps, #list/settings: and
+    // straight to a page, the settings or a small app in it (how every screen is checked on a real TV).
+    var m = /^#([a-z]+)(?:-(day|night))?(?:\/([a-z]+))?$/.exec(location.hash);
     if (m && known(LOOKS, m[1]) >= 0) {
       st.look = m[1];
       if (m[2]) st.mode = m[2];
     }
+    var then = m && m[3];
     Mini.host({
       locale: function () { return navigator.language || 'en'; },
       twelve: function () { return st.clock === '12' ? true : st.clock === '24' ? false : null; },
@@ -731,6 +735,9 @@
     readApps();
     fit();
     render();
+    if (then === 'apps' || then === 'tv') openPage(then);
+    else if (then === 'settings') openSheet();
+    else if (then && /^(clock|timer|score|calendar|world)$/.test(then)) openMini(then);
     window.addEventListener('resize', fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); });
     setInterval(function () {

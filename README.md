@@ -13,8 +13,9 @@ One more app in the TV's apps row: the set's own home screen stays as it is.
 
 </div>
 
-> **Being built.** Version 0.2 has been tried on one television, a Xiaomi Mi TV (Android 9): the looks, the small apps,
-> All apps, This TV and Settings all worked with its remote. The pictures here were taken in a browser, with sample app names; on a television the row holds
+> **Being built.** Version 0.3 has been tried on one television, a Xiaomi Mi TV (Android 9): every screen of all three
+> looks, by day and by night, was checked on its own screen, and the looks, the small apps, All apps, This TV and
+> Settings all work with its remote. The pictures here were taken in a browser, with sample app names; on a television the row holds
 > that set's own apps.
 
 ## Three looks

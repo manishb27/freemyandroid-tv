@@ -66,7 +66,11 @@ public class MainActivity extends Activity {
         web.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                 | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
         setContentView(web);
-        web.loadUrl("file:///android_asset/app/index.html");
+        // For testing from a computer: adb shell am start -n com.freemyandroid.tv/.MainActivity --es show board-night/timer
+        // opens one look (and page, sheet or small app) directly. Only that exact shape is passed on.
+        String show = getIntent() == null ? null : getIntent().getStringExtra("show");
+        String hash = show != null && show.matches("[a-z]+(-(day|night))?(/[a-z]+)?") ? "#" + show : "";
+        web.loadUrl("file:///android_asset/app/index.html" + hash);
         web.requestFocus();
     }
 
